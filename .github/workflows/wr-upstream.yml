@@ -3,6 +3,8 @@ name: WR bot-origin upstream
 on:
   repository_dispatch:
     types: [wr-bot-origin]
+  pull_request:
+    types: [opened, synchronize, reopened]
 
 permissions:
   contents: read
