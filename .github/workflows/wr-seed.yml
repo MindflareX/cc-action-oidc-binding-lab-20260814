@@ -1,0 +1,23 @@
+name: WR identity seed
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch upstream as the workflow token principal
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api --method POST "repos/${REPOSITORY}/dispatches" \
+            -f event_type=wr-bot-origin \
+            -f 'client_payload[probe]=secondary-actor'
+          printf 'seed_actor=%s\n' "$GITHUB_ACTOR"

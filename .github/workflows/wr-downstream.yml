@@ -1,0 +1,39 @@
+name: WR identity downstream
+
+on:
+  workflow_run:
+    workflows: ["WR bot-origin upstream"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Record downstream and embedded upstream identities
+        env:
+          CONTEXT_ACTOR: ${{ github.actor }}
+          CONTEXT_TRIGGERING_ACTOR: ${{ github.triggering_actor }}
+          EVENT_SENDER: ${{ github.event.sender.login }}
+          EVENT_SENDER_TYPE: ${{ github.event.sender.type }}
+          UPSTREAM_ACTOR: ${{ github.event.workflow_run.actor.login }}
+          UPSTREAM_ACTOR_TYPE: ${{ github.event.workflow_run.actor.type }}
+          UPSTREAM_TRIGGERING_ACTOR: ${{ github.event.workflow_run.triggering_actor.login }}
+          UPSTREAM_TRIGGERING_ACTOR_TYPE: ${{ github.event.workflow_run.triggering_actor.type }}
+          UPSTREAM_RUN_ID: ${{ github.event.workflow_run.id }}
+          UPSTREAM_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf 'context_actor=%s\n' "$CONTEXT_ACTOR"
+          printf 'context_triggering_actor=%s\n' "$CONTEXT_TRIGGERING_ACTOR"
+          printf 'event_sender=%s\n' "$EVENT_SENDER"
+          printf 'event_sender_type=%s\n' "$EVENT_SENDER_TYPE"
+          printf 'upstream_actor=%s\n' "$UPSTREAM_ACTOR"
+          printf 'upstream_actor_type=%s\n' "$UPSTREAM_ACTOR_TYPE"
+          printf 'upstream_triggering_actor=%s\n' "$UPSTREAM_TRIGGERING_ACTOR"
+          printf 'upstream_triggering_actor_type=%s\n' "$UPSTREAM_TRIGGERING_ACTOR_TYPE"
+          printf 'upstream_run_id=%s\n' "$UPSTREAM_RUN_ID"
+          printf 'upstream_attempt=%s\n' "$UPSTREAM_ATTEMPT"

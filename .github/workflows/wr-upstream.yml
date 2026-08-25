@@ -1,0 +1,28 @@
+name: WR bot-origin upstream
+
+on:
+  repository_dispatch:
+    types: [wr-bot-origin]
+
+permissions:
+  contents: read
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Record upstream identities
+        env:
+          CONTEXT_ACTOR: ${{ github.actor }}
+          CONTEXT_TRIGGERING_ACTOR: ${{ github.triggering_actor }}
+          EVENT_SENDER: ${{ github.event.sender.login }}
+          EVENT_SENDER_TYPE: ${{ github.event.sender.type }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf 'context_actor=%s\n' "$CONTEXT_ACTOR"
+          printf 'context_triggering_actor=%s\n' "$CONTEXT_TRIGGERING_ACTOR"
+          printf 'event_sender=%s\n' "$EVENT_SENDER"
+          printf 'event_sender_type=%s\n' "$EVENT_SENDER_TYPE"
+          printf 'run_attempt=%s\n' "$RUN_ATTEMPT"
